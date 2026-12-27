@@ -40,7 +40,7 @@ npm test
    - Restrict Network Access to your backend server's egress IPs.
    - Enable automated Atlas cloud backups.
    - Ensure replica set / Atlas cluster is used so multi-document transactions are active.
-2. **Backend (Render / Railway / Fly.io / VM)**:
+2. **Backend (Railway / Fly.io / Netlify Functions / VM)**:
    - Build command: `npm run build`
    - Start command: `npm start`
    - Set `NODE_ENV=production`, `FRONTEND_URL=https://your-frontend-domain.com`, strong `JWT_ACCESS_SECRET` & `JWT_REFRESH_SECRET`, `MONGODB_URI`, `CLOUDINARY_*`, `RAZORPAY_*`, and `SMTP_*`.
