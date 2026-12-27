@@ -1,7 +1,17 @@
 [build]
   base = "frontend"
-  command = "npm install --include=dev && NODE_ENV=production npm run build"
+  command = "cd ../backend && npm install && cd ../frontend && npm install --include=dev && NODE_ENV=production npm run build"
   publish = ".next"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = true
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"
