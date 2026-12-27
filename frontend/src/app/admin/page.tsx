@@ -81,31 +81,43 @@ export default function AdminPage() {
   };
 
   const handleVerifyPayment = async (id: string, status: 'successful' | 'failed') => {
-    await apiFetch(`/admin/payments/${id}/verify`, {
-      method: 'PATCH',
-      body: JSON.stringify({ status }),
-    });
-    loadAdminData();
+    try {
+      await apiFetch(`/admin/payments/${id}/verify`, {
+        method: 'PATCH',
+        body: JSON.stringify({ status }),
+      });
+      loadAdminData();
+    } catch (err) {
+      setCheckInMsg(err instanceof Error ? err.message : 'Payment verification failed');
+    }
   };
 
   const handleApproveExhibitor = async (id: string) => {
-    await apiFetch(`/admin/exhibitors/${id}`, {
-      method: 'PATCH',
-      body: JSON.stringify({ applicationStatus: 'approved', boothNumber: 'C-NEW', isPublished: true }),
-    });
-    loadAdminData();
+    try {
+      await apiFetch(`/admin/exhibitors/${id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ applicationStatus: 'approved', boothNumber: 'C-NEW', isPublished: true }),
+      });
+      loadAdminData();
+    } catch (err) {
+      setCheckInMsg(err instanceof Error ? err.message : 'Exhibitor approval failed');
+    }
   };
 
   const handleAnnouncement = async (e: React.FormEvent) => {
     e.preventDefault();
     setAnnMsg('');
-    await apiFetch('/admin/announcements', {
-      method: 'POST',
-      body: JSON.stringify({ title: annTitle, description: annDesc, category: 'general', isPublished: true }),
-    });
-    setAnnTitle('');
-    setAnnDesc('');
-    setAnnMsg('Announcement published to Citadel!');
+    try {
+      await apiFetch('/admin/announcements', {
+        method: 'POST',
+        body: JSON.stringify({ title: annTitle, description: annDesc, category: 'general', isPublished: true }),
+      });
+      setAnnTitle('');
+      setAnnDesc('');
+      setAnnMsg('Announcement published to Citadel!');
+    } catch (err) {
+      setAnnMsg(err instanceof Error ? err.message : 'Failed to publish announcement');
+    }
   };
 
   if (loading) return <div className="p-12 text-center text-zinc-400">Loading command center...</div>;

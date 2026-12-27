@@ -21,10 +21,30 @@ import uploadRoutes from './routes/uploadRoutes.js';
 export function createApp() {
   const app = express();
 
+  app.set('trust proxy', 1);
+
+  const allowedOrigins = new Set(
+    [
+      env.frontendUrl,
+      process.env.URL,
+      process.env.DEPLOY_PRIME_URL,
+      'http://localhost:3000',
+    ].filter(Boolean) as string[]
+  );
+
   app.use(helmet());
   app.use(
     cors({
-      origin: env.frontendUrl,
+      origin: (origin, callback) => {
+        if (
+          !origin ||
+          allowedOrigins.has(origin) ||
+          origin.endsWith('.netlify.app')
+        ) {
+          return callback(null, true);
+        }
+        return callback(new Error('Not allowed by CORS'));
+      },
       credentials: true,
     })
   );
